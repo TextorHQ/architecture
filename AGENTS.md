@@ -20,6 +20,8 @@ This repo holds the shared LikeC4 landscape: how Textor's projects fit together,
 3. Add `.textor/` to its `.gitignore`, and call the shared check from its CI (see `.github/workflows/check.yml`).
 4. Add the repo to `repos.txt` here.
 
+Every repo with a model carries the same agent skill at `.claude/skills/architecture/SKILL.md`. Keep the copies identical: change this one, then copy it to the others.
+
 ## Using the MCP server
 
 `.mcp.json` runs the LikeC4 MCP server over `.likec4/workspace/`. Run `npm ci` and `scripts/workspace.sh` first. Ask it things like "what depends on Loom" or "what can stand in for Treadle".
