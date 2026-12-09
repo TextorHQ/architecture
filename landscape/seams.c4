@@ -1,0 +1,60 @@
+// Seams: open standards where a self-hoster can swap one piece for another.
+// Our product and each outside option point at the seam with `implements`.
+// Options here are candidates to show, not endorsements.
+model {
+  identity = seam 'Identity' {
+    technology 'OpenID Connect, SCIM'
+    description 'Sign-in, roles and user sync for every Textor product'
+  }
+  keycloak = option 'Keycloak' {
+    link https://www.keycloak.org
+    -[implements]-> identity
+  }
+  authentik = option 'authentik' {
+    link https://goauthentik.io
+    -[implements]-> identity
+  }
+  zitadel = option 'Zitadel' {
+    link https://zitadel.com
+    -[implements]-> identity
+  }
+  textor.treadle -[implements]-> identity
+
+  agent-memory = seam 'Agent memory' {
+    technology 'MCP'
+    description 'Long-term memory an agent reads and writes'
+  }
+  mem0 = option 'Mem0' {
+    link https://github.com/mem0ai/mem0
+    -[implements]-> agent-memory
+  }
+  letta = option 'Letta' {
+    link https://github.com/letta-ai/letta
+    -[implements]-> agent-memory
+  }
+  graphiti = option 'Graphiti' {
+    link https://github.com/getzep/graphiti
+    -[implements]-> agent-memory
+  }
+  textor.mordant -[implements]-> agent-memory
+  agent -[uses]-> agent-memory 'remembers through'
+
+  static-hosting = seam 'Static hosting' {
+    technology 'Static files over HTTPS'
+    description 'Where the sites and docs are served from'
+  }
+  cloudflare-pages = option 'Cloudflare Pages' {
+    -[implements]-> static-hosting
+  }
+  github-pages -[implements]-> static-hosting
+
+  object-storage = seam 'Object storage' {
+    technology 'S3 API'
+    description 'Where Terraform keeps its state'
+  }
+  minio = option 'MinIO' {
+    link https://github.com/minio/minio
+    -[implements]-> object-storage
+  }
+  r2 -[implements]-> object-storage
+}

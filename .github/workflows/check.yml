@@ -1,0 +1,45 @@
+# Other Textor repos call this to check their architecture/ folder:
+#
+#   jobs:
+#     architecture:
+#       uses: TextorHQ/architecture/.github/workflows/check.yml@main
+#
+# It fetches the shared spec and landscape into .textor/, validates the
+# repo's model with the likec4 version pinned here, and fails if a
+# generated architecture/README.md is out of date.
+name: check
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  architecture:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: TextorHQ/architecture
+          path: .textor-src
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - name: Fetch the landscape
+        run: |
+          mkdir -p .textor
+          cp -R .textor-src/spec .textor-src/landscape .textor/
+          # Leave one copy only: LikeC4 renames a second `textor` project quietly.
+          rm -rf .textor-src/spec .textor-src/landscape
+          npm ci --prefix .textor-src
+          echo "$PWD/.textor-src/node_modules/.bin" >> "$GITHUB_PATH"
+      - name: Validate
+        run: likec4 validate .
+      - name: Check the generated README
+        if: hashFiles('architecture/README.md') != ''
+        run: |
+          project=$(jq -r .name architecture/likec4.config.json)
+          likec4 export markdown --project "$project" --force .
+          git diff --exit-code -- architecture/README.md

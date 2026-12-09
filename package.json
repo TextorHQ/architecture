@@ -1,0 +1,21 @@
+{
+  "name": "@textorhq/architecture",
+  "version": "0.1.0",
+  "private": true,
+  "description": "How Textor's projects fit together, and what open source can stand in at each seam.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "validate": "likec4 validate landscape",
+    "workspace": "scripts/workspace.sh",
+    "explore": "likec4 start .likec4/workspace",
+    "build": "likec4 build --use-hash-history --base ./ -o dist .likec4/workspace"
+  },
+  "devDependencies": {
+    "@likec4/mcp": "1.61.1",
+    "likec4": "1.61.1"
+  }
+}

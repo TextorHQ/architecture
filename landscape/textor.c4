@@ -1,0 +1,69 @@
+model {
+  textor = org 'Textor' {
+    description 'A lab for what agents remember'
+    link https://textorhq.com
+
+    mordant = product 'Mordant' {
+      #open #self-host #hosted
+      description 'Memory for AI agents, modeled on how people remember'
+      link https://github.com/TextorHQ/mordant
+      link https://docs.mordant.app
+      metadata { license 'AGPL-3.0 server, Apache-2.0 apps' }
+    }
+    treadle = product 'Treadle' {
+      #open #self-host #planned
+      description 'Accounts, people, roles and sign-in for every Textor product'
+      link https://github.com/TextorHQ/treadle
+      metadata { license 'AGPL-3.0' }
+    }
+    loom = product 'Loom' {
+      #open
+      description 'The design system Textor and its projects share'
+      link https://github.com/TextorHQ/loom
+      link https://loom.textorhq.com
+      metadata { license 'Apache-2.0' }
+    }
+    website = product 'Website' {
+      #open
+      description 'textorhq.com: what Textor researches and publishes'
+      link https://github.com/TextorHQ/website
+      link https://textorhq.com
+      metadata { license 'Apache-2.0 code, CC-BY-4.0 words' }
+    }
+    architecture = product 'Architecture' {
+      #open
+      description 'This model: how the projects fit together'
+      link https://github.com/TextorHQ/architecture
+      metadata { license 'Apache-2.0' }
+    }
+    values = product 'Values' {
+      #open
+      description 'What Textor stands for, written for people and agents'
+      link https://github.com/TextorHQ/values
+      metadata { license 'CC-BY-4.0' }
+    }
+    brand = product 'Brand' {
+      #closed
+      description 'Logo, colours, type and usage rules'
+    }
+    infra = product 'Infra' {
+      #closed
+      description 'Terraform for GitHub and Cloudflare'
+    }
+  }
+
+  // How the projects lean on each other.
+  textor.website -[uses]-> textor.loom 'tokens, CSS, fonts'
+  textor.mordant -[uses]-> textor.loom 'tokens for web, iOS, Android'
+  textor.loom -[uses]-> textor.brand 'palette, type, logo'
+  textor.mordant -[publishes]-> textor.website 'blog posts'
+  textor.mordant -[uses]-> textor.treadle 'sign-in, planned' {
+    #planned
+  }
+  textor.website -[builds]-> textor.architecture 'compiles the explorer'
+
+  maintainer -[uses]-> textor 'builds and runs'
+  contributor -[uses]-> textor.loom 'pull requests'
+  self-hoster -[uses]-> textor.mordant 'runs it'
+  agent -[uses]-> textor.mordant 'remembers through MCP'
+}

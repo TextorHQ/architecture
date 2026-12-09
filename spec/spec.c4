@@ -1,0 +1,55 @@
+// The terms every Textor model may use. Change this file only by pull
+// request to TextorHQ/architecture; every repo picks it up on its next fetch.
+specification {
+  element person {
+    style { shape person }
+  }
+  element org {
+    style { color slate }
+  }
+  // Something Textor builds and ships: a product, library or site.
+  element product {
+    style { color primary }
+  }
+  // A part inside a product: a service, app, package or build step.
+  element component
+  // Where data rests.
+  element store {
+    style { shape cylinder }
+  }
+  // An outside service we rely on but do not run.
+  element service {
+    style { color gray }
+  }
+  // An open standard where one piece can be swapped for another.
+  element seam {
+    style {
+      color amber
+      border dashed
+    }
+  }
+  // Outside open-source software that can fill a seam.
+  element option {
+    style {
+      color muted
+      opacity 60%
+    }
+  }
+
+  relationship uses
+  relationship builds
+  relationship publishes {
+    line dotted
+  }
+  relationship implements {
+    line dashed
+    head onormal
+  }
+
+  tag open
+  tag closed
+  tag planned
+  tag hosted
+  tag self-host
+  tag enterprise
+}

@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "likec4": {
+      "command": "npx",
+      "args": ["--no-install", "likec4", "mcp", "--stdio"],
+      "env": { "LIKEC4_WORKSPACE": ".likec4/workspace" }
+    }
+  }
+}
