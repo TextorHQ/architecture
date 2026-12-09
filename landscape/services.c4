@@ -7,7 +7,7 @@ model {
     description 'Serves every Textor site'
   }
   cloudflare = service 'Cloudflare' {
-    description 'Domains and DNS'
+    description 'Domains, DNS and redirects'
   }
   r2 = service 'Cloudflare R2' {
     description 'Terraform state, bucket textor-tfstate'
