@@ -36,6 +36,19 @@ A seam is an open standard where you can swap a Textor piece for another. The la
 | Static hosting | Static files over HTTPS | GitHub Pages |
 | Object storage | S3 API | Cloudflare R2 |
 
+## Domains
+
+Every Textor name follows one rule, so you can guess where a thing lives.
+
+| What | Where | Today |
+| --- | --- | --- |
+| A product people buy | Its own domain: `<product>.app` for the site, `docs.` for docs, `app.` for the hosted app, `api.` for the API | `mordant.app`, `millhands.app` |
+| A shared open-source part | `<name>.textorhq.com`, which holds its docs | `loom.textorhq.com`, `treadle.textorhq.com` |
+| Sign-in for every product | `id.textorhq.com` | planned |
+| The company story | Paths on `textorhq.com` | `/pledge`, `/architecture`, `/projects`, `/blog` |
+
+`textorhq.co`, `.dev` and `.io` redirect to `textorhq.com`. The product is Millhand; its domain is `millhands.app`.
+
 ## License
 
 Apache 2.0. See `LICENSE`.

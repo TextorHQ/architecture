@@ -14,6 +14,7 @@ model {
       #open #self-host #planned
       description 'Accounts, people, roles and sign-in for every Textor product'
       link https://github.com/TextorHQ/treadle
+      link https://treadle.textorhq.com
       metadata { license 'AGPL-3.0' }
     }
     loom = product 'Loom' {
