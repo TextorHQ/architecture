@@ -1,0 +1,9 @@
+# Repos whose architecture/ folder joins the Textor workspace.
+# Private repos are skipped when the token cannot read them.
+website
+loom
+brand
+values
+infra
+mordant
+treadle

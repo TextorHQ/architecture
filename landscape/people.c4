@@ -1,0 +1,14 @@
+model {
+  maintainer = person 'Maintainer' {
+    description 'Builds and runs Textor projects'
+  }
+  contributor = person 'Contributor' {
+    description 'Sends pull requests to Textor open-source repos'
+  }
+  self-hoster = person 'Self-hoster' {
+    description 'Runs Textor software on their own machines'
+  }
+  agent = person 'AI agent' {
+    description 'Uses Textor projects through MCP and APIs'
+  }
+}

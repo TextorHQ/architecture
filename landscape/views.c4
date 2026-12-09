@@ -1,0 +1,43 @@
+views {
+  view index {
+    title 'Textor at a glance'
+    description 'Every Textor project and how they lean on each other'
+    include
+      textor,
+      textor.*,
+      maintainer, contributor, self-hoster, agent
+    style element.tag = #closed {
+      color muted
+    }
+  }
+
+  view hosting {
+    title 'Where Textor runs'
+    include
+      textor.*,
+      github, github-pages, cloudflare, r2, google-workspace
+    exclude * where kind is person
+  }
+
+  view seams {
+    title 'What open source can stand in'
+    description 'Each seam, the Textor piece that fills it, and outside options'
+    include
+      identity, agent-memory, static-hosting, object-storage,
+      textor.treadle, keycloak, authentik, zitadel,
+      textor.mordant, mem0, letta, graphiti,
+      github-pages, cloudflare-pages,
+      r2, minio
+    exclude textor.* -> textor.*, textor.* -> github-pages
+  }
+
+  view seam-identity of identity {
+    title 'Seam: identity'
+    include identity, -> identity, identity ->
+  }
+
+  view seam-agent-memory of agent-memory {
+    title 'Seam: agent memory'
+    include agent-memory, -> agent-memory, agent-memory ->
+  }
+}

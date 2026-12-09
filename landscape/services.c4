@@ -1,0 +1,28 @@
+model {
+  github = service 'GitHub' {
+    description 'Repos, issues, Actions'
+    link https://github.com/TextorHQ
+  }
+  github-pages = service 'GitHub Pages' {
+    description 'Serves every Textor site'
+  }
+  cloudflare = service 'Cloudflare' {
+    description 'Domains and DNS'
+  }
+  r2 = service 'Cloudflare R2' {
+    description 'Terraform state, bucket textor-tfstate'
+  }
+  google-workspace = service 'Google Workspace' {
+    description 'Mail for textorhq.com'
+  }
+
+  textor.infra -[uses]-> github 'manages repos and Pages'
+  textor.infra -[uses]-> cloudflare 'manages DNS'
+  textor.infra -[uses]-> r2 'stores state'
+  textor.website -[publishes]-> github-pages 'textorhq.com'
+  textor.loom -[publishes]-> github-pages 'loom.textorhq.com'
+  textor.mordant -[publishes]-> github-pages 'docs.mordant.app'
+  textor.treadle -[publishes]-> github-pages 'treadle.textorhq.com'
+  cloudflare -[uses]-> github-pages 'points domains at'
+  cloudflare -[uses]-> google-workspace 'routes mail to'
+}
